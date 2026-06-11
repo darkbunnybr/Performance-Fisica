@@ -1,0 +1,375 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--gold:#D4A017;--gold2:#F0C040;--dark:#111111;--dark2:#1a1a1a;--dark3:#222222;--gray:#333333;--lightgray:#888;--white:#ffffff;--red:#c0392b;--yellow:#e0a800;--green:#1e7e34}
+  body{background:var(--dark);font-family:'Montserrat',sans-serif;color:var(--white);overflow-x:hidden}
+  h1,h2,h3,.title{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+
+  #app{min-height:100vh;background:var(--dark)}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#0a0a0a 0%,#1a1a0a 50%,#0a0a0a 100%);padding:3rem 1.5rem 2rem;text-align:center;position:relative;border-bottom:2px solid var(--gold)}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,160,23,0.08) 0%,transparent 70%);pointer-events:none}
+  .logo-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.3);border-radius:4px;padding:6px 14px;margin-bottom:1.5rem}
+  .logo-icon{width:22px;height:22px;fill:var(--gold)}
+  .logo-badge span{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;color:var(--gold)}
+  .hero-tag{font-size:11px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:.75rem}
+  .hero h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1;color:var(--white);margin-bottom:.5rem}
+  .hero h1 span{color:var(--gold)}
+  .hero-sub{font-size:13px;color:#aaa;max-width:420px;margin:.75rem auto 1.5rem;line-height:1.6}
+  .hero-badges{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+  .badge{display:flex;align-items:center;gap:6px;font-size:11px;color:#bbb;font-weight:500}
+  .badge i{font-size:15px;color:var(--gold)}
+  .btn-start{background:var(--gold);color:#000;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;padding:.85rem 2.5rem;border:none;border-radius:3px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-start:hover{background:var(--gold2);transform:translateY(-2px)}
+
+  /* PROGRESS BAR */
+  .progress-wrap{background:var(--dark2);padding:.75rem 1.5rem;border-bottom:1px solid #222;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:10}
+  .progress-label{font-size:11px;color:#888;white-space:nowrap;min-width:70px}
+  .progress-bar{flex:1;height:4px;background:#2a2a2a;border-radius:2px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s}
+  .progress-score{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);min-width:50px;text-align:right}
+
+  /* QUIZ AREA */
+  .quiz-section{max-width:680px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+  .section-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1}
+  .section-divider{width:2px;height:32px;background:var(--gold);opacity:.4}
+  .section-name{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#888;letter-spacing:2px;text-transform:uppercase}
+
+  .question-card{background:var(--dark2);border:1px solid #2a2a2a;border-radius:4px;padding:1.25rem;margin-bottom:.75rem;transition:border-color .2s}
+  .question-card:hover{border-color:#333}
+  .question-text{font-size:14px;font-weight:500;color:#ddd;margin-bottom:1rem;line-height:1.5}
+  .options{display:flex;gap:.5rem;flex-wrap:wrap}
+  .opt-btn{flex:1;min-width:80px;background:#1a1a1a;border:1px solid #2a2a2a;color:#999;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;padding:.55rem .75rem;border-radius:3px;cursor:pointer;transition:all .2s;text-align:center}
+  .opt-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .opt-btn.selected-2{background:rgba(30,126,52,0.2);border-color:#1e7e34;color:#2ecc71}
+  .opt-btn.selected-1{background:rgba(224,168,0,0.15);border-color:#e0a800;color:#f0c040}
+  .opt-btn.selected-0{background:rgba(192,57,43,0.15);border-color:#c0392b;color:#e74c3c}
+
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid #222}
+  .btn-nav{background:transparent;border:1px solid #333;color:#888;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;padding:.6rem 1.4rem;border-radius:3px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+  .btn-nav:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-nav.primary{background:var(--gold);border-color:var(--gold);color:#000}
+  .btn-nav.primary:hover{background:var(--gold2)}
+
+  /* RESULT */
+  .result-page{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .age-card{background:var(--dark2);border:2px solid var(--gold);border-radius:6px;padding:2rem 1.5rem;text-align:center;margin-bottom:2rem;position:relative;overflow:hidden}
+  .age-card::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,0.07) 0%,transparent 70%)}
+  .age-label{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+  .bio-age{font-family:'Bebas Neue',sans-serif;font-size:6rem;line-height:1;margin:.25rem 0}
+  .bio-age-label{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:#888;margin-bottom:1rem}
+  .score-pill{display:inline-block;background:#111;border:1px solid #333;border-radius:20px;padding:.35rem 1rem;font-size:12px;color:#aaa}
+  .score-pill span{color:var(--gold);font-weight:600}
+
+  .level-badge{display:inline-flex;align-items:center;gap:8px;padding:.6rem 1.5rem;border-radius:3px;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;margin-bottom:1.5rem}
+  .level-red{background:rgba(192,57,43,0.2);border:1px solid #c0392b;color:#e74c3c}
+  .level-yellow{background:rgba(224,168,0,0.2);border:1px solid #e0a800;color:#f0c040}
+  .level-green{background:rgba(30,126,52,0.2);border:1px solid #1e7e34;color:#2ecc71}
+
+  .result-desc{font-size:14px;color:#bbb;line-height:1.7;margin-bottom:1.5rem}
+  .consequence-list{list-style:none;margin-bottom:2rem}
+  .consequence-list li{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;padding:.4rem 0;border-bottom:1px solid #1e1e1e}
+  .consequence-list li:last-child{border-bottom:none}
+  .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+  .insights-box{background:var(--dark2);border-left:3px solid var(--gold);padding:1.25rem 1.25rem 1.25rem 1.5rem;margin-bottom:2rem;border-radius:0 4px 4px 0}
+  .insights-box h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--gold);margin-bottom:.75rem}
+  .insight-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc;padding:.3rem 0}
+  .insight-item i{color:var(--gold);font-size:14px}
+
+  .cta-block{background:var(--dark2);border:1px solid #2a2a2a;border-radius:4px;padding:1.75rem 1.5rem;text-align:center;border-top:3px solid var(--gold)}
+  .cta-block h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;margin-bottom:.5rem}
+  .cta-block p{font-size:13px;color:#999;margin-bottom:1.25rem;line-height:1.6}
+  .cta-features{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.5rem;text-align:left}
+  .cta-feat{display:flex;align-items:center;gap:6px;font-size:12px;color:#bbb}
+  .cta-feat i{color:var(--gold);font-size:14px}
+  .btn-cta{background:var(--gold);color:#000;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;padding:.9rem 2rem;border:none;border-radius:3px;cursor:pointer;width:100%;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn-cta:hover{background:var(--gold2)}
+  .btn-restart{background:transparent;border:1px solid #333;color:#666;font-family:'Montserrat',sans-serif;font-size:12px;padding:.5rem 1rem;border-radius:3px;cursor:pointer;margin-top:.75rem;width:100%;transition:all .2s}
+  .btn-restart:hover{color:#999;border-color:#555}
+
+  .hidden{display:none!important}
+</style>
+
+<div id="app">
+
+  <!-- HERO SCREEN -->
+  <div id="screen-hero">
+    <div class="hero">
+      <div class="logo-badge">
+        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L8 8H4l4 4-1.5 5.5L12 14l5.5 3.5L16 12l4-4h-4L12 2z"/></svg>
+        <span>Performance Inteligente</span>
+      </div>
+      <div class="hero-tag">Diagnóstico Gratuito</div>
+      <h1>DESCUBRA SEU NÍVEL<br>DE <span>PERFORMANCE</span><br>FÍSICA</h1>
+      <p class="hero-sub">Você está evoluindo ou apenas acumulando cansaço? Responda 12 perguntas e descubra sua <strong style="color:var(--gold)">Idade Biológica de Performance</strong>.</p>
+      <div class="hero-badges">
+        <div class="badge"><i class="ti ti-clock" aria-hidden="true"></i> 5 minutos</div>
+        <div class="badge"><i class="ti ti-chart-bar" aria-hidden="true"></i> Resultado imediato</div>
+        <div class="badge"><i class="ti ti-shield-check" aria-hidden="true"></i> 100% gratuito</div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">
+        <i class="ti ti-arrow-right" aria-hidden="true"></i> INICIAR DIAGNÓSTICO
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="hidden">
+    <div class="progress-wrap">
+      <span class="progress-label" id="prog-label">Pergunta 1/12</span>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <span class="progress-score" id="prog-score">0 pts</span>
+    </div>
+    <div class="quiz-section" id="quiz-content"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="hidden">
+    <div class="progress-wrap" style="justify-content:center">
+      <span style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:2px">DIAGNÓSTICO COMPLETO</span>
+    </div>
+    <div class="result-page" id="result-content"></div>
+  </div>
+
+</div>
+
+<script>
+const sections = [
+  {
+    name:"Sono & Recuperação",
+    num:"01",
+    questions:[
+      {text:"Você acorda sentindo que realmente descansou?"},
+      {text:"Você dorme entre 7 e 9 horas na maioria dos dias?"},
+      {text:"Você raramente sente fadiga excessiva ao longo do dia?"}
+    ]
+  },
+  {
+    name:"Treinamento",
+    num:"02",
+    questions:[
+      {text:"Sua carga ou desempenho aumentou nos últimos 60 dias?"},
+      {text:"Você consegue terminar seus treinos com energia?"},
+      {text:"Você sente que está recuperado antes do próximo treino?"}
+    ]
+  },
+  {
+    name:"Composição Corporal",
+    num:"03",
+    questions:[
+      {text:"Seu percentual de gordura está diminuindo ou controlado?"},
+      {text:"Você percebe ganho de massa muscular nos últimos meses?"}
+    ]
+  },
+  {
+    name:"Estresse & Energia",
+    num:"04",
+    questions:[
+      {text:"Seu nível de estresse está sob controle?"},
+      {text:"Você mantém energia estável durante o dia?"}
+    ]
+  },
+  {
+    name:"Hábitos de Performance",
+    num:"05",
+    questions:[
+      {text:"Você consome proteína suficiente diariamente?"},
+      {text:"Você realiza alguma estratégia de recuperação (alongamento, mobilidade, massagem, liberação miofascial etc.)?"}
+    ]
+  }
+];
+
+let answers = {};
+let currentSection = 0;
+let qOffset = 0;
+
+function startQuiz(){
+  document.getElementById('screen-hero').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  currentSection = 0;
+  qOffset = 0;
+  answers = {};
+  renderSection();
+}
+
+function getQIndex(sIdx, qIdx){
+  let n = 0;
+  for(let i=0;i<sIdx;i++) n += sections[i].questions.length;
+  return n + qIdx;
+}
+
+function getTotalQ(){
+  return sections.reduce((s,sec)=>s+sec.questions.length,0);
+}
+
+function getAnswered(){
+  return Object.keys(answers).length;
+}
+
+function getScore(){
+  return Object.values(answers).reduce((s,v)=>s+v,0);
+}
+
+function renderSection(){
+  const sec = sections[currentSection];
+  let html = `<div class="section-header">
+    <span class="section-num">${sec.num}</span>
+    <div class="section-divider"></div>
+    <span class="section-name">${sec.name}</span>
+  </div>`;
+
+  sec.questions.forEach((q,qi)=>{
+    const absIdx = getQIndex(currentSection, qi);
+    const v = answers[absIdx];
+    html += `<div class="question-card">
+      <div class="question-text">${absIdx+1}. ${q.text}</div>
+      <div class="options">
+        ${[2,1,0].map(val=>{
+          const labels = {2:'Sempre',1:'Às vezes',0:'Nunca'};
+          const cls = v===val ? `selected-${val}` : '';
+          return `<button class="opt-btn ${cls}" onclick="selectAnswer(${absIdx},${val})">${labels[val]}</button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+
+  const sectionAnswered = sec.questions.every((_,qi)=>answers[getQIndex(currentSection,qi)]!==undefined);
+  const isLast = currentSection === sections.length - 1;
+
+  html += `<div class="nav-row">
+    ${currentSection > 0 
+      ? `<button class="btn-nav" onclick="prevSection()"><i class="ti ti-arrow-left"></i> Voltar</button>`
+      : `<span></span>`}
+    ${isLast
+      ? `<button class="btn-nav primary" onclick="showResult()" ${sectionAnswered?'':'disabled style="opacity:.4;cursor:not-allowed"'}><i class="ti ti-chart-bar"></i> VER MEU DIAGNÓSTICO</button>`
+      : `<button class="btn-nav primary" onclick="nextSection()" ${sectionAnswered?'':'disabled style="opacity:.4;cursor:not-allowed"'}>Próximo <i class="ti ti-arrow-right"></i></button>`
+    }
+  </div>`;
+
+  document.getElementById('quiz-content').innerHTML = html;
+  updateProgress();
+}
+
+function selectAnswer(absIdx, val){
+  answers[absIdx] = val;
+  renderSection();
+}
+
+function nextSection(){
+  currentSection++;
+  document.getElementById('quiz-content').scrollIntoView({behavior:'smooth',block:'start'});
+  renderSection();
+}
+
+function prevSection(){
+  currentSection--;
+  document.getElementById('quiz-content').scrollIntoView({behavior:'smooth',block:'start'});
+  renderSection();
+}
+
+function updateProgress(){
+  const total = getTotalQ();
+  const answered = getAnswered();
+  const pct = Math.round((answered/total)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = `Pergunta ${Math.min(answered+1,total)}/${total}`;
+  document.getElementById('prog-score').textContent = getScore()+' pts';
+}
+
+function showResult(){
+  const score = getScore();
+  const max = getTotalQ() * 2;
+
+  let level, bioAge, levelClass, levelIcon, desc, consequences, dotColor;
+
+  if(score <= 10){
+    level = 'Performance Comprometida';
+    bioAge = '55';
+    levelClass = 'level-red';
+    levelIcon = 'ti-alert-triangle';
+    dotColor = '#e74c3c';
+    desc = 'Seu corpo provavelmente está acumulando mais desgaste do que adaptação. Os sinais indicam que fatores fundamentais — sono, recuperação, nutrição e estresse — estão comprometendo sua evolução.';
+    consequences = ['Estagnação muscular','Dificuldade para emagrecer','Queda de energia','Recuperação lenta','Maior risco de lesões'];
+  } else if(score <= 18){
+    level = 'Performance Moderada';
+    bioAge = '40';
+    levelClass = 'level-yellow';
+    levelIcon = 'ti-flame';
+    dotColor = '#f0c040';
+    desc = 'Você está no caminho certo, mas alguns gargalos estão limitando seus resultados. Com ajustes estratégicos, é possível acelerar seus ganhos de força, composição corporal e recuperação.';
+    consequences = ['Ganhos abaixo do potencial','Fadiga acumulada','Progressão irregular','Alguns hábitos a corrigir'];
+  } else {
+    level = 'Alta Performance';
+    bioAge = '25';
+    levelClass = 'level-green';
+    levelIcon = 'ti-rocket';
+    dotColor = '#2ecc71';
+    desc = 'Seu organismo apresenta sinais consistentes de boa recuperação e adaptação. O foco agora deve ser otimizar os detalhes para alcançar resultados ainda mais expressivos.';
+    consequences = ['Base sólida de recuperação','Progressão muscular consistente','Energia e foco elevados','Boa gestão do estresse'];
+  }
+
+  const pct = Math.round((score/max)*100);
+
+  const html = `
+    <div class="age-card">
+      <div class="age-label">Sua Idade Biológica de Performance</div>
+      <div class="bio-age" style="color:${dotColor}">${bioAge}</div>
+      <div class="bio-age-label">ANOS</div>
+      <div class="score-pill">Pontuação: <span>${score}/${max}</span> &nbsp;|&nbsp; <span>${pct}%</span> do potencial</div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div class="level-badge ${levelClass}">
+        <i class="ti ${levelIcon}" aria-hidden="true"></i>
+        ${level.toUpperCase()}
+      </div>
+    </div>
+
+    <p class="result-desc">${desc}</p>
+
+    <ul class="consequence-list">
+      ${consequences.map(c=>`<li><span class="dot" style="background:${dotColor}"></span>${c}</li>`).join('')}
+    </ul>
+
+    <div class="insights-box">
+      <h3><i class="ti ti-bulb" aria-hidden="true"></i> &nbsp;O que a maioria não sabe</h3>
+      <div class="insight-item"><i class="ti ti-check" aria-hidden="true"></i> Os maiores bloqueios raramente são falta de treino</div>
+      <div class="insight-item"><i class="ti ti-check" aria-hidden="true"></i> Sono e recuperação impactam mais que volume de treino</div>
+      <div class="insight-item"><i class="ti ti-check" aria-hidden="true"></i> Estresse crônico compromete composição corporal</div>
+      <div class="insight-item"><i class="ti ti-check" aria-hidden="true"></i> Nutrição estratégica acelera resultados em 2–3x</div>
+    </div>
+
+    <div class="cta-block">
+      <h2>QUER ELIMINAR SEUS GARGALOS<br>DE PERFORMANCE?</h2>
+      <p>Agende uma avaliação personalizada e descubra exatamente o que está travando sua evolução — e o caminho mais rápido para superá-la.</p>
+      <div class="cta-features">
+        <div class="cta-feat"><i class="ti ti-check" aria-hidden="true"></i> Gargalos de performance</div>
+        <div class="cta-feat"><i class="ti ti-check" aria-hidden="true"></i> Plano de ação personalizado</div>
+        <div class="cta-feat"><i class="ti ti-check" aria-hidden="true"></i> Estratégias de recuperação</div>
+        <div class="cta-feat"><i class="ti ti-check" aria-hidden="true"></i> Resultados em 8–12 semanas</div>
+      </div>
+      <button class="btn-cta">
+        <i class="ti ti-calendar" aria-hidden="true"></i>
+        AGENDAR AVALIAÇÃO GRATUITA
+      </button>
+      <button class="btn-restart" onclick="restartQuiz()">Refazer o diagnóstico</button>
+    </div>
+  `;
+
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  document.getElementById('result-content').innerHTML = html;
+  document.getElementById('screen-result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function restartQuiz(){
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-hero').classList.remove('hidden');
+  answers = {};
+  currentSection = 0;
+}
+</script>
